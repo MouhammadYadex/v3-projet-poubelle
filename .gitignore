@@ -1,3 +1,18 @@
+# Ignore dataset and unnecessary files for deployment
+My-First-Project-2/
+models/yolo/*.onnx
+models/yolo/*.pt
+!models/yolo/best.pt
+*.jpg
+*.jpeg
+*.png
+temp_videos/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.DS_Store
+.env
 # Python
 __pycache__/
 *.py[cod]

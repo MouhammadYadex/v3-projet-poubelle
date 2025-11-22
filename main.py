@@ -1,6 +1,16 @@
+
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, FileResponse
+@app.get("/api/model/download")
+async def download_model():
+	if not os.path.exists(MODEL_PATH):
+		raise HTTPException(status_code=404, detail="Modèle non trouvé")
+	return FileResponse(
+		path=MODEL_PATH,
+		filename=os.path.basename(MODEL_PATH),
+		media_type="application/octet-stream"
+	)
 from fastapi.staticfiles import StaticFiles
 from ultralytics import YOLO
 import cv2
